@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonsuzluğa Kadar...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --led-color: #ff007f;
+            --accent: #ff4d6d;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+            perspective: 1200px;
+        }
+
+        .sky-bg {
+            position: fixed;
+            top: -10%; left: -10%; width: 120%; height: 120%;
+            background: url('arkaplan.gif') no-repeat center center;
+            background-size: cover;
+            z-index: -1;
+            filter: brightness(0.6);
+            transition: transform 0.1s ease-out;
+        }
+
+        .login-box {
+            position: relative;
+            width: 280px; height: 380px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 40px;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1;
+            box-shadow: 0 0 50px rgba(255, 0, 127, 0.2);
+        }
+
+        .login-box::before {
+            content: '';
+            position: absolute;
+            width: 150%; height: 150%;
+            background: conic-gradient(transparent, transparent, transparent, var(--led-color));
+            animation: rotate_led 3s linear infinite;
+        }
+
+        @keyframes rotate_led {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .login-card {
+            position: absolute;
+            inset: 4px;
+            background: rgba(20, 20, 20, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 36px;
+            z-index: 2;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 20px;
+        }
+
+        h2 { color: white; font-weight: 300; letter-spacing: 5px; margin-bottom: 25px; }
+
+        input {
+            width: 80%;
+            padding: 12px 15px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: white;
+            text-align: center;
+            outline: none;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 10px 40px;
+            border-radius: 50px;
+            border: none;
+            background: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #museum-content {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            overflow-y: auto;
+            color: white;
+            padding: 50px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .folder-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .folder {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 180px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .gallery { display: none; margin-top: 20px; }
+        .gallery img { width: 300px; margin: 15px; border-radius: 20px; border: 2px solid white; }
+        .back-btn { background: none; color: white; border: 1px solid white; padding: 10px 25px; border-radius: 50px; cursor: pointer; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <div class="sky-bg" id="bg"></div>
+
+    <div class="login-box" id="login-box">
+        <div class="login-card">
+            <h2>GİRİŞ</h2>
+            <input type="password" id="pw" placeholder="Tarihimiz?">
+            <button onclick="checkAccess()">AÇ</button>
+        </div>
+    </div>
+
+    <div id="museum-content">
+        <h1>HAYATIMIN ANLAMIYLA MİNİK ALBÜMÜM</h1>
+        
+        <div class="folder-grid" id="folders">
+            <div class="folder" onclick="openGallery('gallery1')">
+                <i class="fas fa-heart"></i>
+                <h3>07.02</h3>
+                <p>3 Fotoğraf</p>
+            </div>
+            <div class="folder" onclick="openGallery('gallery2')">
+                <i class="fas fa-calendar-alt"></i>
+                <h3>14.02</h3>
+                <p>1 Fotoğraf</p>
+            </div>
+            <div class="folder" onclick="openGallery('gallery3')">
+                <i class="fas fa-star"></i>
+                <h3>Kurban Olduğum</h3>
+                <p>1 Fotoğraf</p>
+            </div>
+        </div>
+
+        <div id="gallery1" class="gallery">
+            <button class="back-btn" onclick="closeGallery()">← Geri Dön</button><br>
+            <img src="foto1.jpeg">
+            <img src="foto2.jpeg">
+            <img src="foto3.jpeg">
+        </div>
+
+        <div id="gallery2" class="gallery">
+            <button class="back-btn" onclick="closeGallery()">← Geri Dön</button><br>
+            <img src="foto4.jpeg">
+        </div>
+
+        <div id="gallery3" class="gallery">
+            <button class="back-btn" onclick="closeGallery()">← Geri Dön</button><br>
+            <img src="foto5.jpeg">
+        </div>
+    </div>
+
+    <audio id="loveSong" loop>
+        <source src="sarki.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const card = document.getElementById('login-box');
+        const bg = document.getElementById('bg');
+        const song = document.getElementById('loveSong');
+
+        document.addEventListener('mousemove', (e) => {
+            let x = (window.innerWidth / 2 - e.pageX) / 30;
+            let y = (window.innerHeight / 2 - e.pageY) / 30;
+            card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            bg.style.transform = `scale(1.1) translateX(${x}px) translateY(${y}px)`;
+        });
+
+        function checkAccess() {
+            const pass = document.getElementById('pw').value;
+            if (pass === "07.02") {
+                // Şifre doğruysa müziği başlat
+                song.play();
+
+                card.style.transition = "1s ease";
+                card.style.transform = "scale(0) rotateY(360deg)";
+                setTimeout(() => {
+                    document.getElementById('login-box').style.display = 'none';
+                    document.getElementById('museum-content').style.display = 'block';
+                }, 800);
+            } else { 
+                alert("Yanlış tarih..."); 
+            }
+        }
+
+        function openGallery(id) {
+            document.getElementById('folders').style.display = 'none';
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function closeGallery() {
+            document.querySelectorAll('.gallery').forEach(g => g.style.display = 'none');
+            document.getElementById('folders').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
